@@ -11,15 +11,36 @@ Tested on one Quest 2 with Android 14. Other headsets may behave differently.
 
 ## Set it up
 
-You need a PC with `adb`, a USB cable, and developer mode on the headset.
+You need a PC with `adb` (see below), a USB cable, and developer mode on the headset.
 
-1. Get the app's APK file. If you downloaded it, go to step 2. To build it yourself, use JDK 17 or newer and Android SDK
-   34. The file ends up in `app/build/outputs/apk/debug/app-debug.apk`.
-   ```
-   gradlew :app:assembleDebug
-   ```
+### Install adb on your PC
+
+**Windows:** open PowerShell and run:
+
+```
+winget install Google.PlatformTools
+```
+
+Or download [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) from Google, unzip it, open
+a terminal in that folder, and type `.\adb` wherever this page says `adb`.
+
+**Linux:** use your package manager:
+
+```
+sudo apt install adb              # Ubuntu, Debian
+sudo dnf install android-tools    # Fedora
+sudo pacman -S android-tools      # Arch
+```
+
+Then open a new terminal, plug the headset in, and run `adb devices`. If the headset asks whether to allow USB debugging,
+choose **Allow**. The headset should then be listed as `device`.
+
+### Install the app
+
+1. Download the APK file from [Releases](https://github.com/Link1565v2/Quest-Wireless-Public/releases/latest). You can
+   skip building it yourself.
 2. Connect the headset by USB, then install the app, give it its permission, and open port 5555. Replace
-   `path/to/app.apk` with where your APK file is:
+   `path/to/app.apk` with where you saved the file:
    ```
    adb install "path/to/app.apk"
    adb shell pm grant local.questwireless android.permission.WRITE_SECURE_SETTINGS
@@ -49,6 +70,17 @@ The app shows the address to use on your PC: `adb connect <address>:5555`.
 ## Remove it
 
 Uninstall it like any other app. The port closes the next time the headset restarts.
+
+## Build it yourself
+
+Only needed if you don't use the download. You need JDK 17 or newer and Android SDK 34.
+
+```
+gradlew :app:assembleDebug
+```
+
+The file ends up in `app/build/outputs/apk/debug/app-debug.apk`. A version you build yourself can't be installed over the
+download, or the other way round: uninstall the old one first.
 
 ## How it works
 
