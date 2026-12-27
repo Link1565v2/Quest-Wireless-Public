@@ -88,6 +88,12 @@ Android lets an app with the right permission switch wireless debugging on, but 
 switches it on, connects to it from inside the headset with its own approved key, asks adb to use port 5555, and
 switches Android's own setting off again.
 
+## No warranty
+
+Quest Wireless is provided **as is, with no warranty of any kind**, and you use it **at your own risk**. It changes your
+headset's debugging settings and opens a way to control it over your network. The Quest Wireless authors aren't liable
+for any loss or damage from using it. The full terms are sections 15 and 16 of the [AGPL-3.0](LICENSE).
+
 ## Licence
 
 Quest Wireless is free software under the [AGPL-3.0](LICENSE). Not affiliated with Meta.
