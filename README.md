@@ -11,9 +11,41 @@ Tested on one Quest 2 with Android 14. Other headsets may behave differently.
 
 ## Set it up
 
-You need a PC with `adb` (see below), a USB cable, and developer mode on the headset.
+You need a PC, a USB data cable (a charge-only cable won't work), and the Meta Horizon app on your phone, paired with the
+headset.
 
-### Install adb on your PC
+1. Turn on developer mode.
+2. Install the app, with either adb or SideQuest. You only need one of them.
+3. Finish in the headset.
+
+### Turn on developer mode
+
+Meta only lets a headset install apps from outside its store in developer mode. You must be 18 or older. Use the Meta
+account you use on the headset.
+
+1. [Sign up as a Meta developer](https://developers.meta.com/vr/sign-up/).
+2. [Create a developer team](https://developers.meta.com/vr/manage/organizations/create/). Meta sometimes calls it an
+   organisation.
+3. [Verify your account](https://developers.meta.com/vr/manage/verify/) with a mobile number or a payment method. PayPal
+   doesn't count. You only do this once.
+4. In the Meta Horizon phone app, tap the headset icon, then your headset, then **Headset Settings** >
+   **Developer Mode**, and switch it on.
+5. Restart the headset. Meta doesn't ask for this, but SideQuest recommends it.
+6. **Windows only:** download Meta's [ADB drivers](https://developers.meta.com/vr/downloads/package/oculus-adb-drivers/),
+   unzip them, right-click `android_winusb.inf` and choose **Install**.
+7. Plug the headset into the PC and put it on. Open **Quick Control**, then **Open settings** (the gear), then
+   **Developer**, and switch on **MTP notification**.
+
+When adb or SideQuest first connects, the headset asks whether to allow USB debugging. Choose **Always allow from this
+computer**.
+
+Meta says developer mode is meant for developing and testing apps, and that using it for anything else may get your
+account limited, suspended or closed. Its full guide is
+[Device Setup](https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/).
+
+### Install with adb
+
+First install adb on your PC.
 
 **Windows:** open PowerShell and run:
 
@@ -32,10 +64,10 @@ sudo dnf install android-tools    # Fedora
 sudo pacman -S android-tools      # Arch
 ```
 
-Then open a new terminal, plug the headset in, and run `adb devices`. If the headset asks whether to allow USB debugging,
-choose **Allow**. The headset should then be listed as `device`.
+Then open a new terminal, plug the headset in, and run `adb devices`. Answer the USB debugging question in the headset.
+The headset should then be listed as `device`.
 
-### Install the app
+Now install the app:
 
 1. Download the APK file from [Releases](https://github.com/Link1565v2/Quest-Wireless-Public/releases/latest). You can
    skip building it yourself.
@@ -46,9 +78,35 @@ choose **Allow**. The headset should then be listed as `device`.
    adb shell pm grant local.questwireless android.permission.WRITE_SECURE_SETTINGS
    adb tcpip 5555
    ```
-3. In the headset, open **Quest Wireless** and press **Use the Wi-Fi I'm on now**. Android asks about a key and then
+
+### Or install with SideQuest
+
+The SideQuest desktop app can do all of this without a separate adb. These steps are for version 1.5.0.
+
+1. Download the APK file from [Releases](https://github.com/Link1565v2/Quest-Wireless-Public/releases/latest).
+2. Install the [SideQuest desktop app](https://sidequestvr.com/download) on your PC. You need the one for your computer,
+   not the one for your headset.
+3. Open SideQuest and plug the headset in. If SideQuest says **Unauthorized: Allow in headset**, answer the USB debugging
+   question in the headset.
+4. SideQuest's buttons are icons along the top. Point at one to see its name. Click **Install APK file from
+   folder on computer** (the box with a down arrow) and choose the APK file. Wait for it to finish.
+5. Click **Run ADB commands** (the box with an arrow going in), then **Custom Command**. Type this line and click
+   **Run Command**:
+   ```
+   adb shell pm grant local.questwireless android.permission.WRITE_SECURE_SETTINGS
+   ```
+6. Do the same with this line:
+   ```
+   adb tcpip 5555
+   ```
+
+Don't skip steps 5 and 6: the app doesn't work without them.
+
+### Finish in the headset
+
+1. In the headset, open **Quest Wireless** and press **Use the Wi-Fi I'm on now**. Android asks about a key and then
    about your network. For each, tick the "always" box and choose **Allow**.
-4. Switch on **Turn on after restart**.
+2. Switch on **Turn on after restart**.
 
 The app shows the address to use on your PC: `adb connect <address>:5555`.
 
@@ -65,7 +123,8 @@ The app shows the address to use on your PC: `adb connect <address>:5555`.
 
 - **You missed the question or chose Cancel:** open the app and press **Turn on**.
 - **You changed your router or Wi-Fi:** press **Change to the Wi-Fi I'm on now**.
-- **The app says Android doesn't know its key:** connect by USB, run `adb tcpip 5555`, and do steps 3 and 4 again.
+- **The app says Android doesn't know its key:** connect by USB, run `adb tcpip 5555`, and do
+  [Finish in the headset](#finish-in-the-headset) again.
 
 ## Remove it
 
