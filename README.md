@@ -13,13 +13,15 @@ Tested on one Quest 2 with Android 14. Other headsets may behave differently.
 
 You need a PC with `adb`, a USB cable, and developer mode on the headset.
 
-1. Build the app with JDK 17 or newer and Android SDK 34:
+1. Get the app's APK file. If you downloaded it, go to step 2. To build it yourself, use JDK 17 or newer and Android SDK
+   34. The file ends up in `app/build/outputs/apk/debug/app-debug.apk`.
    ```
    gradlew :app:assembleDebug
    ```
-2. Connect the headset by USB, then install the app, give it its permission, and open port 5555:
+2. Connect the headset by USB, then install the app, give it its permission, and open port 5555. Replace
+   `path/to/app.apk` with where your APK file is:
    ```
-   adb install app/build/outputs/apk/debug/app-debug.apk
+   adb install "path/to/app.apk"
    adb shell pm grant local.questwireless android.permission.WRITE_SECURE_SETTINGS
    adb tcpip 5555
    ```
